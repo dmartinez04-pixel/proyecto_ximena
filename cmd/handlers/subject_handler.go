@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"proyecto_go/cmd/models"
-	"proyecto_go/cmd/repositories"
+	"proyecto_ximena/cmd/models"
+	"proyecto_ximena/cmd/repositories"
 )
 
 type SubjectHandler struct {
@@ -44,7 +44,7 @@ func (h *SubjectHandler) HandleSubjectByID(w http.ResponseWriter, r *http.Reques
 	if r.Method == http.MethodGet {
 		s, err := h.Repo.GetByID(uint(id))
 		if err != nil {
-			http.Error(w, "Not found", http.StatusNotFound)
+			http.Error(w, "No encontrado", http.StatusNotFound)
 			return
 		}
 		json.NewEncoder(w).Encode(s)
@@ -62,7 +62,7 @@ func (h *SubjectHandler) HandleSubjectByID(w http.ResponseWriter, r *http.Reques
 
 	if r.Method == http.MethodDelete {
 		h.Repo.Delete(uint(id))
-		w.Write([]byte(`{"message":"deleted"}`))
+		w.Write([]byte(`{"mensaje":"eliminado"}`))
 		return
 	}
 

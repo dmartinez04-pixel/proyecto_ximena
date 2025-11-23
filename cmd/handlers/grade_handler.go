@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"proyecto_go/cmd/models"
-	"proyecto_go/cmd/repositories"
+	"proyecto_ximena/cmd/models"
+	"proyecto_ximena/cmd/repositories"
 )
 
 type GradeHandler struct {
@@ -28,7 +28,7 @@ func (h *GradeHandler) HandleGrades(w http.ResponseWriter, r *http.Request) {
 
 		err := h.Repo.Create(&g)
 		if err != nil {
-			http.Error(w, "Error creating grade", http.StatusInternalServerError)
+			http.Error(w, "Error al crear calificación", http.StatusInternalServerError)
 			return
 		}
 
@@ -53,7 +53,7 @@ func (h *GradeHandler) HandleGradeByID(w http.ResponseWriter, r *http.Request) {
 
 		g, err := h.Repo.GetByGradeAndStudent(uint(gradeID), uint(studentID))
 		if err != nil {
-			http.Error(w, "Grade not found for that student", http.StatusNotFound)
+			http.Error(w, "No se encontró la calificación para ese estudiante", http.StatusNotFound)
 			return
 		}
 
@@ -76,12 +76,12 @@ func (h *GradeHandler) HandleGradeByID(w http.ResponseWriter, r *http.Request) {
 			err := h.Repo.Update(&g)
 
 			if err == sql.ErrNoRows {
-				http.Error(w, "Grade not found", http.StatusNotFound)
+				http.Error(w, "Calificación no encontrada", http.StatusNotFound)
 				return
 			}
 
 			if err != nil {
-				http.Error(w, "Error updating grade", http.StatusInternalServerError)
+				http.Error(w, "Error actualizando la calificación", http.StatusInternalServerError)
 				return
 			}
 
@@ -94,7 +94,7 @@ func (h *GradeHandler) HandleGradeByID(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodDelete {
 			err := h.Repo.Delete(uint(gradeID))
 			if err != nil {
-				http.Error(w, "Error deleting grade", http.StatusInternalServerError)
+				http.Error(w, "Error al eliminar la calificación", http.StatusInternalServerError)
 				return
 			}
 
@@ -114,7 +114,7 @@ func (h *GradeHandler) HandleGradesByStudent(w http.ResponseWriter, r *http.Requ
 
 	grades, err := h.Repo.GetByStudent(uint(id))
 	if err != nil {
-		http.Error(w, "Student not found", http.StatusNotFound)
+		http.Error(w, "Estudiante no encontrado", http.StatusNotFound)
 		return
 	}
 

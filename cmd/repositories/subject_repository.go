@@ -1,9 +1,9 @@
 package repositories
 
 import (
-    "database/sql"
+	"database/sql"
 
-    "proyecto_go/cmd/models"
+	"proyecto_ximena/cmd/models"
 )
 
 type SubjectRepository struct {

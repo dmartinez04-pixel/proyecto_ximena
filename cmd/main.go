@@ -5,16 +5,16 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"proyecto_go/cmd/handlers"
-	"proyecto_go/cmd/repositories"
-	"proyecto_go/cmd/routes"
+	"proyecto_ximena/cmd/handlers"
+	"proyecto_ximena/cmd/repositories"
+	"proyecto_ximena/cmd/routes"
 
 	_ "modernc.org/sqlite"
 )
 
 func main() {
 
-	db, err := sql.Open("sqlite", "./school.db")
+	db, err := sql.Open("sqlite", "./sistema.db")
 	if err != nil {
 		log.Fatal("Error abriendo la base: ", err)
 	}

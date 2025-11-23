@@ -3,7 +3,7 @@ package routes
 import (
 	"net/http"
 
-	"proyecto_go/cmd/handlers"
+	"proyecto_ximena/cmd/handlers"
 )
 
 func SetupRoutes(

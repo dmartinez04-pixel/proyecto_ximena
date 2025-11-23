@@ -1,4 +1,4 @@
-module proyecto_go
+module proyecto_ximena
 
 go 1.25.1
 

@@ -3,7 +3,7 @@ package repositories
 import (
 	"database/sql"
 
-	"proyecto_go/cmd/models"
+	"proyecto_ximena/cmd/models"
 )
 
 type GradeRepository struct {
